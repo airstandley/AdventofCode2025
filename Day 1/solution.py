@@ -31,13 +31,9 @@ def rotate_dial(starting_position: int, direction: Direction, amount: int):
     match direction:
         case Direction.Left:
             position -= amount
-            while position < 0:
-                position = 100 + position
         case Direction.Right:
             position += amount
-            while position > 99:
-                position = position - 100
-    return position
+    return position % 100
 
 def count_zeros(starting_position:int, instructions: list[tuple[Direction, int]]) -> int:
     zeros = 0
